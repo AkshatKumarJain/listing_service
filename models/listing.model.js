@@ -20,10 +20,10 @@ const listingSchema = new mongoose.Schema({
         default: false
     },
     address: 
-        [
          {   
             buildingNo: {
-                type: String
+                type: String,
+                unique: true
             }, 
             city: {
                 type: String,
@@ -33,13 +33,12 @@ const listingSchema = new mongoose.Schema({
                 type: String,
                 required: true
             }
-         }
-    ],
+         },
     price: {
         type: Number,
         required: true
     }
 }, { timestamps: true });
 
-const listingModel = mongoose.model("listingModel", listingSchema);
+const listingModel = mongoose.model("listing", listingSchema);
 export default listingModel;
